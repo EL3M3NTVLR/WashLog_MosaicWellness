@@ -1,0 +1,564 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wash Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: phone-app shell. Butter-yellow header with a rounded bottom, icon tiles, deep-blue feature card, stepper with a sticky Back and Continue bar, bottom tab bar. Navy and blue on warm white. */
+:root {
+  --bg: #F9F9F5; --surface: #FFFFFF; --tint: #F4F8FC; --ink: #173A63; --muted: #52698A; --line: #D3E1EE;
+  --accent: #173A63; --accent-ink: #FFFFFF; --accent-soft: #E3EEF9; --blue: #1F6FB5; --blue-ink: #FFFFFF;
+  --hero: #FFFDBF; --hero-line: #EFE98A; --orange: #F28B30; --deep-a: #0F4C8F; --deep-b: #0B2D5E; --deep-ink: #FFFFFF;
+  --off-bg: #C9D9EC; --off-ink: #FFFFFF;
+  --good: #1B7F4B; --good-soft: #DFF3E7; --warn: #8F5400; --warn-soft: #FBEBCB; --bad: #B3261E; --bad-soft: #FBE0DD; --info: #2F4A94; --info-soft: #E3E8F8;
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1624; --surface: #14243A; --tint: #101E32; --ink: #E8EFF8; --muted: #9FB3CC; --line: #27405E;
+    --accent: #8DBDF2; --accent-ink: #0B1B2E; --accent-soft: #1B3350; --blue: #8DBDF2; --blue-ink: #0B1B2E;
+    --hero: #2E2C12; --hero-line: #4A4720; --orange: #F5A15A;
+    --deep-a: #1B5A9E; --deep-b: #12335F; --off-bg: #223B5A; --off-ink: #7F97B5;
+    --good: #5FD08F; --good-soft: #153525; --warn: #F0B44C; --warn-soft: #3A2B0E;
+    --bad: #F28B82; --bad-soft: #3C1B19; --info: #9FB2F5; --info-soft: #1E2646;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1624; --surface: #14243A; --tint: #101E32; --ink: #E8EFF8; --muted: #9FB3CC; --line: #27405E;
+  --accent: #8DBDF2; --accent-ink: #0B1B2E; --accent-soft: #1B3350; --blue: #8DBDF2; --blue-ink: #0B1B2E;
+  --hero: #2E2C12; --hero-line: #4A4720; --orange: #F5A15A;
+  --deep-a: #1B5A9E; --deep-b: #12335F; --off-bg: #223B5A; --off-ink: #7F97B5;
+  --good: #5FD08F; --good-soft: #153525; --warn: #F0B44C; --warn-soft: #3A2B0E;
+  --bad: #F28B82; --bad-soft: #3C1B19; --info: #9FB2F5; --info-soft: #1E2646;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+:root { padding: 0; }
+body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.18; color: var(--ink); }
+h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.015em; }
+h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.ic { display: block; flex: none; }
+
+.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--bg); }
+.hd { background: var(--hero); border-radius: 0 0 30px 30px; padding: calc(env(safe-area-inset-top, 0px) + 18px) 16px 18px; display: flex; flex-direction: column; gap: 16px; }
+.hd-top, .st-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { font-weight: 800; font-size: 26px; line-height: .92; letter-spacing: -0.03em; color: var(--accent); }
+.brand span { display: block; padding-left: .9em; }
+.tile-btn { width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.hd h1 { text-align: center; font-size: 24px; padding: 4px 0 8px; }
+.u { position: relative; display: inline-block; }
+.u::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 4px; border-radius: 4px; background: var(--orange); transform: rotate(-1deg); }
+.qt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.qtile { background: var(--surface); border: 1.5px solid var(--hero-line); border-radius: 18px; overflow: hidden; text-align: center; }
+.qtile .ph { height: 56px; display: grid; place-items: center; background: var(--accent-soft); color: var(--blue); }
+.qlab { padding: 8px 4px 9px; font-weight: 800; font-size: 15px; line-height: 1.2; border-top: 1.5px solid var(--hero-line); }
+.qlab small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+
+.main { padding: 20px 16px calc(120px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; }
+.card { background: var(--tint); border: 1.5px solid var(--line); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.deep { background: linear-gradient(135deg, var(--deep-a), var(--deep-b)); border: 0; color: var(--deep-ink); position: relative; overflow: hidden; }
+.deep::after { content: ""; position: absolute; right: -50px; top: -50px; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,.07); pointer-events: none; }
+.deep > * { position: relative; z-index: 1; }
+.deep h2, .deep h3, .deep p, .deep li { color: var(--deep-ink); }
+.cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: #fff; color: var(--deep-b); font-weight: 700; font-size: 14px; padding: 11px 18px; cursor: pointer; }
+.pill { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.k-good { background: var(--good-soft); color: var(--good); }
+.k-warn { background: var(--warn-soft); color: var(--warn); }
+.k-bad { background: var(--bad-soft); color: var(--bad); }
+.k-info { background: var(--info-soft); color: var(--info); }
+.deep.k-good, .deep.k-warn, .deep.k-bad, .deep.k-info { background: linear-gradient(135deg, var(--deep-a), var(--deep-b)); color: var(--deep-ink); }
+.banner { border-radius: 16px; padding: 14px 16px; font-size: 14px; }
+
+.btn { border: 0; border-radius: 16px; padding: 16px 20px; font-weight: 700; font-size: 16px; cursor: pointer; background: var(--accent); color: var(--accent-ink); text-align: center; }
+.btn.ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+.btn.small { padding: 9px 14px; font-size: 13px; border-radius: 12px; }
+.btn.danger { background: var(--bad); color: var(--surface); }
+.btn:disabled { background: var(--off-bg); color: var(--off-ink); border-color: transparent; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > * { min-width: 0; }
+
+.back-sq { width: 40px; height: 40px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; cursor: pointer; }
+.st-top { min-height: 40px; }
+.st-brand { font-weight: 800; font-size: 26px; line-height: .92; letter-spacing: -0.03em; color: var(--accent); margin-top: 6px; }
+.st-brand span { display: block; padding-left: .9em; }
+.sh { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.sh b { display: block; color: var(--blue); }
+.sh > span:last-child { text-align: right; }
+.track { position: relative; height: 28px; }
+.rail, .fill { position: absolute; top: 11px; height: 6px; border-radius: 6px; left: 0; }
+.rail { right: 0; background: var(--line); }
+.fill { background: var(--blue); width: calc(var(--f) * (100% - 26px) + 8px); }
+.node { position: absolute; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--line); left: calc(var(--p) * (100% - 26px)); }
+.node.done { background: var(--blue); border-color: var(--blue); }
+.node.cur { border-color: var(--blue); box-shadow: 0 0 0 4px var(--accent-soft); }
+.q { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-top: 6px; }
+.q-sub { color: var(--muted); font-size: 17px; line-height: 1.4; margin-top: -4px; }
+
+.group { display: flex; flex-direction: column; gap: 12px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.group legend { font-weight: 700; padding: 0 0 8px; }
+.opt { display: flex; gap: 16px; align-items: center; border: 1.5px solid var(--line); border-radius: 24px; padding: 20px; cursor: pointer; background: var(--tint); font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--ink); min-height: 76px; }
+.opt input { appearance: none; -webkit-appearance: none; width: 28px; height: 28px; margin: 0; flex: none; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); }
+.opt input:checked { border: 8px solid var(--blue); }
+.opt:has(input:checked) { border-color: var(--blue); background: var(--accent-soft); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.seg.days { grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; }
+.seg span { display: block; text-align: center; padding: 12px 6px; border: 1.5px solid var(--line); border-radius: 16px; font-size: 13px; font-weight: 600; background: var(--surface); cursor: pointer; line-height: 1.3; }
+.seg.days span { padding: 12px 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.seg input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.seg input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+select, input[type="date"] { width: 100%; padding: 16px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--surface); font-weight: 600; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bg); border-top: 1.5px solid var(--line); }
+.bar-in { max-width: 480px; margin: 0 auto; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 14px; }
+.bar-in .btn { flex: 1; border-radius: 999px; padding: 15px 12px; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.tabs { padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tabb { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; }
+.tabb[aria-current="page"] { color: var(--accent); font-weight: 700; }
+.tabb[aria-current="page"] svg { fill: var(--accent-soft); }
+
+.strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.cell { height: 30px; border-radius: 999px; background: var(--line); display: grid; place-items: center; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.cell.logged { background: var(--blue); color: var(--blue-ink); }
+.cell.now { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cell.mile { box-shadow: inset 0 -3px 0 var(--orange); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 5px; vertical-align: -1px; }
+.tl { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.tl li { display: grid; grid-template-columns: 62px 1fr; gap: 12px; padding: 14px 0; border-top: 1.5px solid var(--line); }
+.tl li:first-child { border-top: 0; padding-top: 0; }
+.wk { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--blue); }
+.tl .here { font-size: 11px; font-weight: 700; color: var(--warn); display: block; }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--font-body); font-size: 10px; fill: var(--muted); }
+.chart .grid { stroke: var(--line); stroke-width: 1; fill: none; }
+.chart .minline { stroke: var(--orange); stroke-width: 1.2; stroke-dasharray: 3 3; fill: none; }
+.chart .ln { stroke: var(--blue); stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+.chart .pt { fill: var(--blue); stroke: var(--tint); stroke-width: 2; }
+.chart .bar { fill: var(--accent-soft); stroke: var(--blue); stroke-width: 1; }
+.chart .bar.low { fill: var(--warn-soft); stroke: var(--warn); }
+.log { display: flex; flex-direction: column; }
+.log-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-top: 1.5px solid var(--line); font-size: 14px; }
+.log-row:first-child { border-top: 0; }
+.log-row .small { display: block; }
+details summary { cursor: pointer; font-weight: 700; }
+details ul { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 13px; cursor: pointer; font-weight: 600; }
+.chip:hover { border-color: var(--blue); }
+.foot { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.sample-tag { font-size: 12px; font-weight: 700; color: var(--info); background: var(--info-soft); border-radius: 12px; padding: 8px 12px; }
+@media (max-width: 380px) { .seg.days span { font-size: 14px; } .q { font-size: 26px; } }
+@media (prefers-reduced-motion: no-preference) { .card, .opt { animation: rise .25s ease-out; } @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } } }
+</style>
+
+<div class="app" id="app"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Settings (placeholders to confirm against product guidance) ---------- */
+  var MIN_DAYS = 3;        // washes per week below which a lack of change says little
+  var MAX_WEEKS = 12;
+  var KEY = "week-by-week-v1";
+
+  var CFG = {
+    hair: {
+      label: "DHT Blocking Anti Hair Fall Shampoo",
+      minWeeks: 8,
+      sev: ["Slightly more shedding than usual", "Visible thinning at the crown or temples", "Large areas of visible loss"],
+      sym: ["More shedding than usual", "About the same", "Less shedding than usual"],
+      com: ["Scalp feels worse", "About the same", "Scalp feels better"],
+      symName: "Shedding on wash day",
+      mile: [
+        { w: 2, t: "Settling in", d: "Too early to see anything. Wash as planned and do not judge yet." },
+        { w: 4, t: "First look", d: "Note whether wash-day shedding feels steadier. Write it down, but do not decide yet." },
+        { w: 8, t: "Fair trial", d: "Long enough to judge the shampoo as part of a routine. If you used it regularly and nothing moved, that is a real answer." },
+        { w: 12, t: "Decision point", d: "Keep it, change it, or get advice. Regrowth takes longer than 12 weeks, and a wash-off product is not expected to regrow hair." }
+      ]
+    },
+    dand: {
+      label: "Anti-Dandruff Shampoo",
+      minWeeks: 4,
+      sev: ["A few flakes now and then", "Frequent flakes and itching", "Heavy flaking, redness or a sore scalp"],
+      sym: ["More flakes", "About the same", "Fewer flakes"],
+      com: ["More itchy", "About the same", "Less itchy"],
+      symName: "Flakes",
+      mile: [
+        { w: 1, t: "Early days", d: "Use it as directed on the bottle and keep the rest of your routine the same." },
+        { w: 2, t: "First signs", d: "Flakes and itching can start to ease. Note any change." },
+        { w: 4, t: "Fair trial", d: "Flake changes show sooner than hair changes, so four weeks of regular use is a fair test." },
+        { w: 8, t: "Settled result", d: "If flakes keep returning after regular use, see a doctor. Other scalp conditions look similar." }
+      ]
+    }
+  };
+
+  /* ---------- Date helpers ---------- */
+  var DAY = 86400000;
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function fmt(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parse(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function todayStr() { return fmt(new Date()); }
+  function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return fmt(d); }
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+  function weekNow(start) { var diff = Math.round((parse(todayStr()) - parse(start)) / DAY); return clamp(Math.floor(diff / 7) + 1, 1, MAX_WEEKS); }
+  function nice(s) { return parse(s).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); }
+  function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+
+  /* ---------- Storage (browser only, nothing leaves the page) ---------- */
+  var memory = null;
+  function load() {
+    try { var raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+    return memory;
+  }
+  function save() {
+    memory = state;
+    try { if (state) localStorage.setItem(KEY, JSON.stringify(state)); else localStorage.removeItem(KEY); } catch (e) {}
+  }
+
+  var state = load();
+  var draft = state ? { product: state.product, start: state.start, severity: state.severity, alongside: state.alongside }
+                    : { product: "hair", start: todayStr(), severity: 1, alongside: "none" };
+  var ci = null;            // check-in draft
+  var confirmReset = false;
+  var isSample = false;
+
+  /* ---------- Logic ---------- */
+  function fit(s) {
+    var c = CFG[s.product];
+    if (s.product === "hair") {
+      if (s.severity === 0) return { kind: "good", title: "Reasonable to try as part of a routine", body: "At this stage it makes sense to try a routine and judge it over about " + c.minWeeks + " weeks. Expect the shampoo to be one part of that routine, not the whole of it." };
+      if (s.severity === 1) return { kind: "warn", title: "Useful as one part of a routine, not on its own", body: "Visible thinning usually needs more than a wash-off product. Treat the shampoo as support, and consider asking a dermatologist what else fits." };
+      return { kind: "bad", title: "A shampoo alone is unlikely to be enough", body: "With large areas of visible loss, a wash-off shampoo is unlikely to change the picture by itself. Speaking to a dermatologist first is a better use of the next " + c.minWeeks + " weeks. You can still use the shampoo as a gentle wash in the meantime." };
+    }
+    if (s.severity === 2) return { kind: "bad", title: "See a doctor before judging a shampoo", body: "Redness or a sore scalp can have causes other than dandruff. A doctor can tell you which, and the shampoo can wait for that answer." };
+    return { kind: "good", title: "Reasonable to try, and quick to judge", body: "Flake changes tend to show sooner than hair changes, so " + c.minWeeks + " weeks of regular use is a fair test." };
+  }
+
+  function alongsideNote(s) {
+    var c = CFG[s.product];
+    if (s.alongside === "rx") return "You are using a prescribed treatment. Tell your doctor about your wash routine and let them lead on changes. This app cannot separate the effect of the shampoo from the treatment.";
+    if (s.alongside === "other") return "You are using other products too. If you change several things at once you cannot tell which one made the difference. Keep the rest steady for the next " + c.minWeeks + " weeks.";
+    return "Nothing else is changing, so whatever you notice is easier to read. Keep it that way for the next " + c.minWeeks + " weeks.";
+  }
+
+  function verdict(s) {
+    var c = (s.checkins || []).slice().sort(function (a, b) { return a.week - b.week; });
+    if (!c.length) return null;
+    var cfg = CFG[s.product];
+    var lastWeek = c[c.length - 1].week;
+    var avgDays = mean(c.slice(-3).map(function (x) { return x.days; }));
+    var L = mean(c.slice(-2).map(function (x) { return x.sym; }));
+    var earlier = c.slice(0, -2);
+    var peak = earlier.length ? Math.max.apply(null, earlier.map(function (x) { return x.sym; })) : -Infinity;
+    var avgTxt = (Math.round(avgDays * 10) / 10).toString();
+
+    if (c.length >= 2 && avgDays < MIN_DAYS) {
+      return { kind: "warn", name: "Not used enough to judge", why: "You averaged " + avgTxt + " washes a week over your last check-ins. Below " + MIN_DAYS + " a week, a lack of change says very little about the shampoo.", next: ["Bring it up to " + MIN_DAYS + " or more washes a week, as the bottle directs, for the next 3 weeks.", "Check in again. The verdict updates as you log."] };
+    }
+    if (c.length >= 3 && peak >= 1 && L <= 0 && lastWeek >= 4) {
+      return { kind: "warn", name: "Early gain is fading", why: "You saw an improvement earlier, and your last two check-ins are back to level or worse.", next: ["Check how often you are washing and whether you added or dropped any other product.", "Ups and downs are common. If it continues for 2 more weeks, talk to a dermatologist or use the Doctors section in the Man Matters app."] };
+    }
+    if (L >= 0.5) {
+      var early = lastWeek < cfg.minWeeks;
+      return { kind: "good", name: early ? "Early signs are good" : "On track", why: "Your last two check-ins show improvement from where you started." + (early ? " It is still before the " + cfg.minWeeks + "-week mark, so treat this as encouraging, not settled." : ""), next: ["Keep the routine steady.", "Hold off on adding new products so you can tell what is working."] };
+    }
+    if (lastWeek < cfg.minWeeks) {
+      return { kind: "info", name: "Too early to tell", why: "You are at week " + lastWeek + ". A fair trial for this shampoo is about " + cfg.minWeeks + " weeks of regular use, so a flat line now is normal.", next: ["Keep washing as planned and check in weekly.", "Next honest look: week " + cfg.minWeeks + "."] };
+    }
+    if (L <= -0.5) {
+      return { kind: "bad", name: "Getting worse after a fair trial", why: "After " + lastWeek + " weeks, your last two check-ins are worse than where you started.", next: ["Speak to a doctor sooner rather than waiting. The Doctors section in the Man Matters app is one place to start.", "You can keep using the shampoo as a plain wash while you do."] };
+    }
+    return { kind: "bad", name: "No clear change after a fair trial", why: "After " + lastWeek + " weeks of regular use, your check-ins show no clear improvement.", next: ["That is a useful answer. A shampoo may not be the right tool for this.", "Take the Hair Test or speak to a doctor in the Man Matters app, then decide whether to keep the shampoo as a plain wash."] };
+  }
+
+  /* ---------- Samples ---------- */
+  function mk(product, sev, other, days, syms, comfs) {
+    var cs = [];
+    for (var i = 0; i < syms.length; i++) cs.push({ week: i + 1, days: Array.isArray(days) ? days[i] : days, sym: syms[i], comfort: comfs ? comfs[i] : 0 });
+    return { product: product, start: addDays(todayStr(), -(syms.length * 7 - 3)), severity: sev, alongside: other, checkins: cs };
+  }
+  var SAMPLES = {
+    light: { label: "Light use, no change", make: function () { return mk("dand", 1, "none", [2, 2, 3, 2, 2, 2], [0, 0, 0, 0, 0, 0]); } },
+    fade: { label: "Early gain, then fading", make: function () { return mk("hair", 1, "none", 4, [0, 0, 1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 1, 1, 1, 0, 0, 0, 0, 0]); } },
+    adv: { label: "Advanced, no change", make: function () { return mk("hair", 2, "rx", 5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); } },
+    good: { label: "Improving", make: function () { return mk("dand", 1, "none", 4, [0, 0, 1, 1, 1], [0, 0, 1, 1, 1]); } },
+    new: { label: "Just started", make: function () { return mk("hair", 1, "other", 3, [0]); } }
+  };
+
+  /* ---------- Views ---------- */
+  function route() {
+    var h = (location.hash || "").replace("#", "");
+    var ok = { start: 1, plan: 1, checkin: 1, progress: 1 };
+    if (!ok[h]) h = state ? "progress" : "start";
+    if (!state && h !== "start") h = "start";
+    return h;
+  }
+
+  var ICONS = {
+    plan: '<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>',
+    chart: '<path d="M4 20h16"/><rect x="5" y="11" width="3.5" height="9" rx="1"/><rect x="10.5" y="6" width="3.5" height="14" rx="1"/><rect x="16" y="13" width="3.5" height="7" rx="1"/>',
+    sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+    left: '<path d="M19 12H5m6-6-6 6 6 6"/>',
+    right: '<path d="M5 12h14m-6-6 6 6-6 6"/>'
+  };
+  function ic(n, s) { s = s || 24; return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + "</svg>"; }
+  function tile(i, big, small) { return '<div class="qtile"><div class="ph">' + ic(i, 28) + '</div><div class="qlab">' + big + "<small>" + small + "</small></div></div>"; }
+
+  function header(active) {
+    var wk = weekNow(state.start), cs = state.checkins || [];
+    var avg = cs.length ? String(Math.round(mean(cs.slice(-3).map(function (x) { return x.days; })) * 10) / 10) : "0";
+    var title = { plan: 'Your <span class="u">12-week plan</span>', checkin: 'Weekly <span class="u">check-in</span>', progress: 'Is it <span class="u">working?</span>' }[active];
+    return '<header class="hd"><div class="hd-top"><div class="brand">wash<span>log</span></div><button class="tile-btn" data-go="start" aria-label="Change setup">' + ic("sliders") + "</button></div><h1>" + title + "</h1>" +
+      '<div class="qt">' + tile("cal", "Week " + wk, "of " + MAX_WEEKS) + tile("drop", avg, "washes a week") + tile("check", cs.length, "check-ins") + "</div></header>";
+  }
+
+  function tabBar(active) {
+    var t = [["plan", "Plan", "plan"], ["checkin", "Check in", "check"], ["progress", "Progress", "chart"]];
+    return '<nav class="bar" aria-label="Sections"><div class="tabs">' + t.map(function (x) {
+      return '<button class="tabb" data-go="' + x[0] + '"' + (active === x[0] ? ' aria-current="page"' : "") + ">" + ic(x[2]) + x[1] + "</button>";
+    }).join("") + "</div></nav>";
+  }
+
+  function ciBar() {
+    return '<nav class="bar" aria-label="Check-in actions"><div class="bar-in"><button class="btn ghost" data-go="progress">' + ic("left", 20) + ' Back</button><button class="btn" data-action="save-checkin" id="save-checkin">Save check-in</button></div></nav>';
+  }
+
+  function startBar() {
+    var last = step === 3;
+    return '<nav class="bar" aria-label="Setup steps"><div class="bar-in"><button class="btn ghost" data-action="prev"' + (step === 0 && !state ? " disabled" : "") + ">" + ic("left", 20) + ' Back</button><button class="btn" data-action="next">' + (last ? (state ? "Update plan" : "Make my plan") : "Continue") + " " + ic("right", 20) + "</button></div></nav>";
+  }
+
+  function sampleChips() {
+    return '<div class="chips">' + Object.keys(SAMPLES).map(function (k) {
+      return '<button class="chip" data-demo="' + k + '">' + SAMPLES[k].label + "</button>";
+    }).join("") + "</div>";
+  }
+
+  function footer() {
+    return '<p class="foot">Built as a concept for the Mosaic Wellness Fellowship application. Not an official Man Matters product and not medical advice. Check-in answers stay in this browser. Timelines and thresholds are placeholders to confirm against product guidance.</p>';
+  }
+
+  var step = 0;
+  function viewStart() {
+    var c = CFG[draft.product], N = 4;
+    var opts = function (name, items, sel) {
+      return items.map(function (it, i) {
+        var v = it[0], text = it[1];
+        return '<label class="opt" for="' + name + "-" + i + '"><input type="radio" id="' + name + "-" + i + '" name="' + name + '" value="' + v + '"' + (String(sel) === String(v) ? " checked" : "") + "><span>" + text + "</span></label>";
+      }).join("");
+    };
+    var S = [
+      ["Your shampoo", "Which shampoo are you using?", "Most people judge a shampoo by gut feel. Four quick questions give you a starting point, a fair timeline and a weekly check-in.",
+        '<div class="group" role="radiogroup" aria-label="Shampoo">' + opts("product", [["hair", "DHT Blocking Anti Hair Fall Shampoo"], ["dand", "Anti-Dandruff Shampoo"]], draft.product) + "</div>"],
+      ["Your start", "When did you start using it?", "A rough date is fine. Weeks are counted from here.",
+        '<input type="date" id="start-date" aria-label="Start date" value="' + draft.start + '" max="' + todayStr() + '" min="' + addDays(todayStr(), -84) + '">'],
+      ["Your scalp", "Where are you right now?", "Not sure? Pick the closest. Your check-ins track change from here.",
+        '<div class="group" role="radiogroup" aria-label="Current stage">' + opts("severity", c.sev.map(function (t, i) { return [i, t]; }), draft.severity) + "</div>"],
+      ["Your routine", "Anything else in your routine?", "Other products make it harder to tell what is working.",
+        '<div class="group" role="radiogroup" aria-label="Routine">' + opts("alongside", [["none", "No, only this shampoo"], ["other", "Other shampoos or products"], ["rx", "A doctor-prescribed treatment"]], draft.alongside) + "</div>"]
+    ][step];
+    var nodes = "";
+    for (var i = 1; i <= N; i++) nodes += '<span class="node' + (i <= step ? " done" : "") + (i === step + 1 ? " cur" : "") + '" style="--p:' + (i / N) + '"></span>';
+    var h = '<div class="st-top">' + (step === 0 && !state ? "<span></span>" : '<button class="back-sq" data-action="prev" aria-label="Back">' + ic("left") + "</button>") + "</div>" +
+      '<div class="st-brand">wash<span>log</span></div>' +
+      '<div class="sh"><span>Set up<b>Part ' + (step + 1) + " of " + N + "</b></span><span>" + S[0] + "</span></div>" +
+      '<div class="track" style="--f:' + (step / N) + '"><div class="rail"></div><div class="fill"></div>' + nodes + "</div>" +
+      '<h1 class="q">' + S[1] + '</h1><p class="q-sub">' + S[2] + "</p>" + S[3];
+    if (step === 0) h += '<div class="card"><h3>Just want to look around?</h3><p class="muted small">Load made-up example data to see how the plan, chart and verdicts behave.</p>' + sampleChips() + "</div>";
+    return h + footer();
+  }
+
+  function strip(s) {
+    var cfg = CFG[s.product], wk = weekNow(s.start), logged = {}, mile = {};
+    (s.checkins || []).forEach(function (x) { logged[x.week] = 1; });
+    cfg.mile.forEach(function (m) { mile[m.w] = 1; });
+    var cells = "";
+    for (var w = 1; w <= MAX_WEEKS; w++) cells += '<div class="cell' + (logged[w] ? " logged" : "") + (w === wk && !isSample ? " now" : "") + (mile[w] ? " mile" : "") + '" title="Week ' + w + '">' + w + "</div>";
+    return '<div class="strip" role="img" aria-label="12 week strip">' + cells + '</div><div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Checked in</span><span><i class="dot" style="background:var(--line);box-shadow:inset 0 -3px 0 var(--warn)"></i>Decision point</span>' + (isSample ? "" : '<span><i class="dot" style="background:var(--line);outline:2px solid var(--ink)"></i>This week</span>') + "</div>";
+  }
+
+  function viewPlan() {
+    var f = fit(state), cfg = CFG[state.product], wk = weekNow(state.start);
+    var h = "";
+    if (isSample) h += '<div class="sample-tag">Sample data. Nothing here is a real person\'s result.</div>';
+    h += '<div class="card deep verdict k-' + f.kind + '"><span class="pill k-' + f.kind + '">Your starting point</span><h2>' + f.title + '</h2><p>' + f.body + '</p><button class="cta" data-go="checkin">Log a check-in ' + ic("right", 18) + '</button></div>';
+    h += '<div class="card"><h3>Your routine</h3><ul class="tl" style="gap:0">' +
+      '<li><span class="wk">Wash</span><span>Use <strong>' + cfg.label + "</strong> as directed on the bottle, at least " + MIN_DAYS + " times a week. Fewer than that and you cannot judge it.</span></li>" +
+      '<li><span class="wk">Hold</span><span>' + alongsideNote(state) + "</span></li>" +
+      '<li><span class="wk">Log</span><span>Check in once a week. It takes under a minute. Your next one is due around <strong>' + nice(addDays(state.start, wk * 7)) + "</strong>.</span></li>" +
+      "</ul></div>";
+    h += '<div class="card"><h3>What to expect, and when</h3><ol class="tl">' + cfg.mile.map(function (m) {
+      var here = !isSample && wk >= m.w && (cfg.mile.indexOf(m) === cfg.mile.length - 1 || wk < cfg.mile[cfg.mile.indexOf(m) + 1].w);
+      return '<li><span class="wk">Week ' + m.w + (here ? '<span class="here">You are here</span>' : "") + "</span><span><strong>" + m.t + "</strong><br><span class=\"muted\">" + m.d + "</span></span></li>";
+    }).join("") + "</ol>" + strip(state) + "</div>";
+    h += '<div class="row"><button class="btn" data-go="checkin" style="flex:1">Log a check-in</button><button class="btn ghost" data-go="start">Change setup</button></div>';
+    h += footer();
+    return h;
+  }
+
+  function viewCheckin() {
+    var cfg = CFG[state.product];
+    if (!ci) {
+      var wk = weekNow(state.start), prev = (state.checkins || []).filter(function (x) { return x.week === wk; })[0];
+      ci = prev ? { week: prev.week, days: prev.days, sym: prev.sym, comfort: prev.comfort } : { week: wk, days: 3, sym: 0, comfort: 0 };
+    }
+    var seg = function (name, labels, sel) {
+      return '<div class="seg" role="radiogroup">' + labels.map(function (t, i) {
+        var v = i - 1;
+        return '<label for="' + name + "-" + i + '"><input type="radio" id="' + name + "-" + i + '" name="' + name + '" value="' + v + '"' + (sel === v ? " checked" : "") + "><span>" + t + "</span></label>";
+      }).join("") + "</div>";
+    };
+    var weeks = "";
+    for (var w = 1; w <= MAX_WEEKS; w++) weeks += '<option value="' + w + '"' + (ci.week === w ? " selected" : "") + ">Week " + w + "</option>";
+    var days = '<div class="seg days" role="radiogroup">';
+    for (var d = 0; d <= 7; d++) days += '<label for="days-' + d + '"><input type="radio" id="days-' + d + '" name="days" value="' + d + '"' + (ci.days === d ? " checked" : "") + "><span>" + d + "</span></label>";
+    days += "</div>";
+    var h = "";
+    if (isSample) h += '<div class="sample-tag">Sample data loaded. Saving here adds to the sample.</div>';
+    h += '<div class="card"><h2>Weekly check-in</h2><p class="muted small">Answer about the last 7 days. Saving the same week again replaces it.</p>' +
+      '<div class="group"><label for="ci-week" style="font-weight:600">Which week?</label><select id="ci-week">' + weeks + "</select></div>" +
+      '<div class="group"><span style="font-weight:600" id="days-label">How many days did you use it?</span>' + days + "</div>" +
+      '<div class="group"><span style="font-weight:600">' + cfg.symName + " compared with before</span>" + seg("sym", cfg.sym, ci.sym) + "</div>" +
+      '<div class="group"><span style="font-weight:600">How does your scalp feel?</span>' + seg("comfort", cfg.com, ci.comfort) + "</div>" +
+      '</div>';
+    h += footer();
+    return h;
+  }
+
+  function chart(s) {
+    var cfg = CFG[s.product];
+    var X0 = 48, X1 = 348, W = 360, H = 232;
+    var x = function (w) { return X0 + (w / MAX_WEEKS) * (X1 - X0); };
+    var ys = function (v) { return 70 - v * 38; };
+    var cs = s.checkins.slice().sort(function (a, b) { return a.week - b.week; });
+    var g = "";
+    [[1, "Better"], [0, "Same"], [-1, "Worse"]].forEach(function (r) {
+      g += '<line class="grid" x1="' + X0 + '" x2="' + X1 + '" y1="' + ys(r[0]) + '" y2="' + ys(r[0]) + '"/><text x="' + (X0 - 8) + '" y="' + (ys(r[0]) + 3) + '" text-anchor="end">' + r[1] + "</text>";
+    });
+    cfg.mile.forEach(function (m) {
+      g += '<line class="grid" x1="' + x(m.w) + '" x2="' + x(m.w) + '" y1="26" y2="196" stroke-dasharray="2 4"/>';
+    });
+    var by = 196, bh = 50;
+    g += '<text x="' + X0 + '" y="132" text-anchor="start">Washes per week</text>';
+    g += '<line class="minline" x1="' + X0 + '" x2="' + X1 + '" y1="' + (by - MIN_DAYS / 7 * bh) + '" y2="' + (by - MIN_DAYS / 7 * bh) + '"/><text x="' + (X0 - 8) + '" y="' + (by - MIN_DAYS / 7 * bh + 3) + '" text-anchor="end">min ' + MIN_DAYS + "</text>";
+    g += '<line class="grid" x1="' + X0 + '" x2="' + X1 + '" y1="' + by + '" y2="' + by + '"/>';
+    cs.forEach(function (c) {
+      var h = c.days / 7 * bh;
+      g += '<rect class="bar' + (c.days < MIN_DAYS ? " low" : "") + '" x="' + (x(c.week) - 7) + '" y="' + (by - h) + '" width="14" height="' + Math.max(h, 1) + '"/>';
+    });
+    for (var w = 0; w <= MAX_WEEKS; w += 2) g += '<text x="' + x(w) + '" y="216" text-anchor="middle">' + w + "</text>";
+    g += '<text x="' + ((X0 + X1) / 2) + '" y="229" text-anchor="middle">Week</text>';
+    var pts = cs.map(function (c) { return x(c.week) + "," + ys(c.sym); }).join(" ");
+    if (cs.length > 1) g += '<polyline class="ln" points="' + pts + '"/>';
+    cs.forEach(function (c, i) { g += '<circle class="pt" cx="' + x(c.week) + '" cy="' + ys(c.sym) + '" r="' + (i === cs.length - 1 ? 5 : 3.5) + '"/>'; });
+    return '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + cfg.symName + ' by week, and washes per week">' + g + "</svg>";
+  }
+
+  function viewProgress() {
+    var h = "";
+    if (isSample) h += '<div class="sample-tag">Sample data. Nothing here is a real person\'s result.</div>';
+    var cfg = CFG[state.product], v = verdict(state), wk = weekNow(state.start);
+    if (!v) {
+      h += '<div class="card"><h2>No check-ins yet</h2><p class="muted">Your verdict and chart appear after your first check-in. Your plan is ready, and week ' + wk + " is the one to log.</p>" +
+        '<button class="btn" data-go="checkin">Log your first check-in</button></div>';
+      h += '<div class="card"><h3>Want to see it filled in?</h3>' + sampleChips() + "</div>";
+    } else {
+      h += '<div class="card deep verdict k-' + v.kind + '"><span class="pill k-' + v.kind + '">Verdict after week ' + Math.max.apply(null, state.checkins.map(function (c) { return c.week; })) + "</span><h2>" + v.name + "</h2><p>" + v.why + '</p><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">' + v.next.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul></div>";
+      var f = fit(state);
+      if (f.kind === "bad") h += '<div class="banner k-bad"><strong>' + f.title + ".</strong> " + f.body + "</div>";
+      h += '<div class="card"><h3>' + cfg.symName + " and washes, by week</h3>" + chart(state) +
+        '<div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Your answer</span><span><i class="dot" style="background:var(--warn-soft);border:1px solid var(--warn)"></i>Below ' + MIN_DAYS + " washes</span></div></div>";
+      var sorted = state.checkins.slice().sort(function (a, b) { return b.week - a.week; });
+      h += '<div class="card"><h3>Your check-ins</h3><div class="log">' + sorted.map(function (c) {
+        var s = cfg.sym[c.sym + 1], k = cfg.com[c.comfort + 1];
+        return '<div class="log-row"><strong>Wk ' + c.week + '</strong><span>' + s + '<span class="small muted">' + k + " &middot; " + c.days + ' of 7 days</span></span><button class="btn ghost small" data-del="' + c.week + '" aria-label="Delete week ' + c.week + ' check-in">Delete</button></div>';
+      }).join("") + "</div>" + strip(state) + "</div>";
+      h += '<div class="row"><button class="btn" data-go="checkin" style="flex:1">Log a check-in</button></div>';
+    }
+    h += '<div class="card"><details><summary>How the verdict works</summary><ul>' +
+      "<li>Not enough washes: your last 3 check-ins average under " + MIN_DAYS + " a week.</li>" +
+      "<li>Early gain fading: an earlier check-in was better, and the last two are level or worse.</li>" +
+      "<li>On track: the last two check-ins average better than before.</li>" +
+      "<li>Too early: before week " + cfg.minWeeks + " with no clear change.</li>" +
+      "<li>No clear change: week " + cfg.minWeeks + " or later, regular use, no improvement.</li>" +
+      "<li>This is guidance from your own answers, not a measurement or a diagnosis.</li></ul></details></div>";
+    h += '<div class="card"><h3>Start over</h3>' + (confirmReset
+      ? '<p class="muted small">This clears your plan and all check-ins from this browser.</p><div class="row"><button class="btn danger small" data-action="reset-yes">Yes, clear everything</button><button class="btn ghost small" data-action="reset-no">Keep my data</button></div>'
+      : '<button class="btn ghost small" style="align-self:flex-start" data-action="reset">Clear my data</button>') + "</div>";
+    h += footer();
+    return h;
+  }
+
+  /* ---------- Render ---------- */
+  var app = document.getElementById("app");
+  function render() {
+    var r = route();
+    var body = r === "start" ? viewStart() : r === "plan" ? viewPlan() : r === "checkin" ? viewCheckin() : viewProgress();
+    app.innerHTML = r === "start" ? '<main class="main">' + body + "</main>" + startBar() : header(r) + '<main class="main">' + body + "</main>" + (r === "checkin" ? ciBar() : tabBar(r));
+    if (r !== "start") step = 0;
+    if (r !== "checkin") ci = null;
+  }
+  function go(name) {
+    if (location.hash === "#" + name) render(); else location.hash = name;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", render);
+
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-go],[data-demo],[data-del],[data-action]");
+    if (!el) return;
+    if (el.dataset.go) { go(el.dataset.go); return; }
+    if (el.dataset.demo) { state = SAMPLES[el.dataset.demo].make(); isSample = true; draft = { product: state.product, start: state.start, severity: state.severity, alongside: state.alongside }; save(); go("progress"); return; }
+    if (el.dataset.del) { var w = Number(el.dataset.del); state.checkins = state.checkins.filter(function (c) { return c.week !== w; }); save(); render(); return; }
+    var a = el.dataset.action;
+    if (a === "prev") { if (step > 0) { step--; render(); window.scrollTo(0, 0); } else if (state) go("plan"); return; }
+    if (a === "next") { if (step < 3) { step++; render(); window.scrollTo(0, 0); return; } a = "make-plan"; }
+    if (a === "make-plan") {
+      var old = state ? state.checkins : [];
+      state = { product: draft.product, start: draft.start || todayStr(), severity: Number(draft.severity), alongside: draft.alongside, checkins: old };
+      if (state.product !== (old[0] && old[0].product)) { /* keep check-ins; labels adapt */ }
+      step = 0; isSample = false; save(); go("plan");
+    } else if (a === "save-checkin") {
+      state.checkins = state.checkins.filter(function (c) { return c.week !== ci.week; });
+      state.checkins.push({ week: ci.week, days: ci.days, sym: ci.sym, comfort: ci.comfort });
+      save(); ci = null; go("progress");
+    } else if (a === "reset") { confirmReset = true; render(); }
+    else if (a === "reset-no") { confirmReset = false; render(); }
+    else if (a === "reset-yes") { state = null; isSample = false; confirmReset = false; draft = { product: "hair", start: todayStr(), severity: 1, alongside: "none" }; save(); go("start"); }
+  });
+
+  app.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.name === "product") { draft.product = t.value; draft.severity = 1; render(); return; }
+    if (t.name === "severity") draft.severity = Number(t.value);
+    else if (t.name === "alongside") draft.alongside = t.value;
+    else if (t.id === "start-date") { if (t.value) draft.start = t.value; }
+    else if (t.id === "ci-week") ci.week = Number(t.value);
+    else if (t.name === "days") ci.days = Number(t.value);
+    else if (t.name === "sym") ci.sym = Number(t.value);
+    else if (t.name === "comfort") ci.comfort = Number(t.value);
+  });
+
+  window.__wbw = { verdict: verdict, SAMPLES: SAMPLES, fit: fit };
+  render();
+})();
+</script>
+
+</body></html>
